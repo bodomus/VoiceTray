@@ -4,7 +4,7 @@
         Title="VoiceTray Settings"
         Width="640"
         Height="520"
-        Icon="Assets/VoiceTray.ico"
+        Icon="/VoiceTray;component/Assets/VoiceTray.ico"
         MinWidth="520"
         MinHeight="420"
         WindowStartupLocation="CenterOwner">
