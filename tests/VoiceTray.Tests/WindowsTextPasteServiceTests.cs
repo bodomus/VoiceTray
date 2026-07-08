@@ -1,3 +1,5 @@
+using System.Reflection;
+using System.Runtime.InteropServices;
 using Microsoft.Extensions.Logging.Abstractions;
 using VoiceTray.Contracts.Clipboard;
 using VoiceTray.Infrastructure.Clipboard;
@@ -6,6 +8,23 @@ namespace VoiceTray.Tests;
 
 public sealed class WindowsTextPasteServiceTests
 {
+    [Theory]
+    [InlineData("NativeGetForegroundWindow", "GetForegroundWindow")]
+    [InlineData("NativeIsWindow", "IsWindow")]
+    [InlineData("NativeSetForegroundWindow", "SetForegroundWindow")]
+    public void WindowsPastePlatform_PInvokesUseRealUser32EntryPoints(string methodName, string entryPoint)
+    {
+        var platformType = typeof(WindowsTextPasteService)
+            .GetNestedType("WindowsPastePlatform", BindingFlags.NonPublic);
+        var method = platformType?.GetMethod(methodName, BindingFlags.NonPublic | BindingFlags.Static);
+
+        var attribute = method?.GetCustomAttribute<DllImportAttribute>();
+
+        Assert.NotNull(attribute);
+        Assert.Equal("user32.dll", attribute.Value);
+        Assert.Equal(entryPoint, attribute.EntryPoint);
+    }
+
     [Fact]
     public async Task PasteAsync_DoesNotSendPasteShortcut_WhenTargetWindowIsUnavailable()
     {
