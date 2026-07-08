@@ -94,12 +94,24 @@ public partial class App : System.Windows.Application
 
     private void ShowMainWindow()
     {
+        if (!Dispatcher.CheckAccess())
+        {
+            Dispatcher.BeginInvoke(ShowMainWindow);
+            return;
+        }
+
         _serviceProvider!.GetRequiredService<ITextPasteService>().CaptureTargetWindow();
         MainWindowInstance.ShowAndActivate();
     }
 
     private void OpenSettingsWindow()
     {
+        if (!Dispatcher.CheckAccess())
+        {
+            Dispatcher.BeginInvoke(OpenSettingsWindow);
+            return;
+        }
+
         var window = MainWindowInstance;
         var settingsWindow = _serviceProvider!.GetRequiredService<SettingsWindow>();
         settingsWindow.Owner = window;

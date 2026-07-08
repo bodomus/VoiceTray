@@ -114,13 +114,13 @@ public sealed class WindowsTextPasteService(
 
         public bool SetForegroundWindow(IntPtr hWnd) => NativeSetForegroundWindow(hWnd);
 
-        [DllImport("user32.dll")]
+        [DllImport("user32.dll", EntryPoint = "GetForegroundWindow")]
         private static extern IntPtr NativeGetForegroundWindow();
 
-        [DllImport("user32.dll")]
+        [DllImport("user32.dll", EntryPoint = "IsWindow")]
         private static extern bool NativeIsWindow(IntPtr hWnd);
 
-        [DllImport("user32.dll")]
+        [DllImport("user32.dll", EntryPoint = "SetForegroundWindow")]
         private static extern bool NativeSetForegroundWindow(IntPtr hWnd);
 
         [DllImport("user32.dll", SetLastError = true)]
